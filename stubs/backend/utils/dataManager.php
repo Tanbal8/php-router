@@ -1,7 +1,7 @@
 
 <?php 
 
-class JSON {
+class DataManager {
     private $filePath;
 
     public function __construct($filePath) {
