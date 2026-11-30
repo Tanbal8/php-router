@@ -51,5 +51,8 @@ function remove(&$data, $path) {
             break;
         }
     }
+    if (empty($data)) {
+        $data = new stdClass();
+    }
     return true;
 }
