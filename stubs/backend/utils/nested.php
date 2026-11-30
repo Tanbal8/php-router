@@ -29,27 +29,25 @@ function set(&$data, $path, $value) {
     $current = $value;
 }
 
+
+
 function remove(&$data, $path) {
     $keys = explode('.', $path);
-    $lastKey = array_pop($keys);
     $current = &$data;
     $parents = [];
     foreach ($keys as $key) {
         if (!is_array($current) || !array_key_exists($key, $current)) {
             return false;
         }
-        $parents[] = [&$current, $key];
+
+        $parents[] = &$current;
         $current = &$current[$key];
     }
-    if (!is_array($current) || !array_key_exists($lastKey, $current)) {
-        return false;
-    }
-    unset($current[$lastKey]);
-    for ($i = count($parents) - 1; $i >= 0; $i--) {
-        [$parent, $key] = $parents[$i];
-        if (empty($parent[$key])) {
-            unset($parent[$key]);
-        } else {
+    for ($i = count($keys) - 1; $i >= 0; $i--) {
+        $parent = &$parents[$i];
+        unset($parent[$keys[$i]]);
+
+        if (count($parent) > 0) {
             break;
         }
     }

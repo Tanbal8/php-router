@@ -20,9 +20,11 @@ Existing files will not be overwritten.
 backend/
 ├── router.php
 ├── utils/
-│   ├── json.php
+│   ├── dataManager.php
+│   ├── nestedDataManager.php
 │   └── response.php
-└── routes/
+├── routes/
+└── data/
 ```
 
 ## Running the PHP Server

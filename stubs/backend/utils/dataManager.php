@@ -41,11 +41,9 @@ class DataManager {
             if ($item['id'] == $id) {
                 $removedItem = $item;
                 unset($data[$index]);
-
                 if (!$this->save(array_values($data))) {
                     return false;
                 }
-
                 return $removedItem;
             }
         }
@@ -65,7 +63,6 @@ class DataManager {
         if (!$this->save($items)) {
             return false;
         }
-
         return $data;
     }
 
@@ -75,15 +72,12 @@ class DataManager {
             if ($item['id'] == $id) {
                 $newData['id'] = $id;
                 $items[$index] = array_merge($item, $newData);
-
                 if (!$this->save($items)) {
                     return false;
                 }
-
                 return $items[$index];
             }
         }
-
         return false;
     }
 }
