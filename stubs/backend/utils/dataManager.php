@@ -80,4 +80,25 @@ class DataManager {
         }
         return false;
     }
+
+    public function updateMultiple($updates) {
+        $items = $this->load();
+        $updatedItems = [];
+        foreach ($updates as $update) {
+            foreach ($items as $index => $item) {
+                if ($item['id'] == $update['id']) {
+                    $items[$index] = array_merge($item, $update);
+                    $updatedItems[] = $items[$index];
+                    break;
+                }
+            }
+        }
+        if (empty($updatedItems)) {
+            return false;
+        }
+        if (!$this->save(array_values($items))) {
+            return false;
+        }
+        return $updatedItems;
+    }
 }

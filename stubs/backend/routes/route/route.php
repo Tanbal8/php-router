@@ -24,6 +24,15 @@ switch ($method) {
         echo json_encode($result);
         break;
 
+    case 'PATCH':
+        $updates = json_decode(file_get_contents('php://input'), true);
+        $result = $dataManager->updateMultiple($updates);
+        if ($result === false) {
+            sendError('No items were updated', 400);
+        }
+        echo json_encode($result);
+        break;
+
     default:
         sendError('Invalid method', 405);
         break;

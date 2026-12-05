@@ -5,23 +5,22 @@ require_once __DIR__ . '/../../../utils/response.php';
 
 $dataPath = __DIR__ . '/../../../data/data.json';
 
-$jsonFile = new DataManager($dataPath);
+$dataManager = new DataManager($dataPath);
 
-$data = $jsonFile->load();
+$data = $dataManager->load();
+
+$id = (int) $id;
 
 switch ($method) {
     
     case 'DELETE':
-        $result = $jsonFile->remove($id);
+        $result = $dataManager->remove($id);
         echo json_encode($result);
         break;
 
     case 'PATCH':
         $newValues = json_decode(file_get_contents('php://input'), true);
-        if (!is_array($newValues)) {
-            sendError('Invalid data', 400);
-        }
-        $result = $jsonFile->edit($id, $newValues);
+        $result = $dataManager->edit($id, $newValues);
         echo json_encode($result);
         break;
 
